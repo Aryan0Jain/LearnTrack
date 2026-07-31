@@ -1,7 +1,7 @@
 package com.airtribe.learntrack.entity;
 
 public class Course {
-    private int id;
+    private final int id;
     private String courseName;
     private String description;
     private int durationInWeeks;
@@ -11,17 +11,15 @@ public class Course {
         this.id = id;
         this.courseName = courseName;
         this.description = description;
-        this.durationInWeeks = durationInWeeks;
+        setDurationInWeeks(durationInWeeks);
         this.active = true;
     }
 
-    public int getId() {
-        return id;
+    public Course(int id, String courseName, int durationInWeeks) {
+        this(id, courseName, "", durationInWeeks);
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+    public int getId() { return id; }
 
     public String getCourseName() {
         return courseName;
@@ -44,6 +42,9 @@ public class Course {
     }
 
     public void setDurationInWeeks(int durationInWeeks) {
+        if (durationInWeeks <= 0) {
+            throw new IllegalArgumentException("Duration must be greater than 0.");
+        }
         this.durationInWeeks = durationInWeeks;
     }
 
@@ -59,6 +60,7 @@ public class Course {
     public String toString() {
         return "ID: " + id +
                 " | Course: " + courseName +
+                " | Description: " + description +
                 " | Duration: " + durationInWeeks + " weeks" +
                 " | Active: " + active;
     }

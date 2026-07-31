@@ -1,6 +1,7 @@
 package com.airtribe.learntrack.constants;
 
-public class MenuOptions {
+public final class MenuOptions {
+    private MenuOptions() {}
     public static final String MAIN_MENU =
             "\n=== LearnTrack Main Menu ===\n" +
                     "1. Student Management\n" +

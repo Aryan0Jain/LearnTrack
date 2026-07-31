@@ -1,4 +1,4 @@
-package com.airtribe.learntrack;
+package com.airtribe.learntrack.ui;
 
 import com.airtribe.learntrack.constants.MenuOptions;
 import com.airtribe.learntrack.entity.*;
@@ -54,6 +54,7 @@ public class Main {
     }
 
     // ──── Student Menu ────
+
     private static void handleStudentMenu() {
         boolean inMenu = true;
         while (inMenu) {
@@ -123,12 +124,13 @@ public class Main {
             int id = readInt();
             studentService.deactivateStudent(id);
             System.out.println("Student deactivated successfully.");
-        } catch (EntityNotFoundException e) {
+        } catch (EntityNotFoundException | InvalidInputException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
 
     // ──── Course Menu ────
+
     private static void handleCourseMenu() {
         boolean inMenu = true;
         while (inMenu) {
@@ -180,7 +182,7 @@ public class Main {
             int id = readInt();
             courseService.activateCourse(id);
             System.out.println("Course activated.");
-        } catch (EntityNotFoundException e) {
+        } catch (EntityNotFoundException | InvalidInputException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
@@ -191,12 +193,13 @@ public class Main {
             int id = readInt();
             courseService.deactivateCourse(id);
             System.out.println("Course deactivated.");
-        } catch (EntityNotFoundException e) {
+        } catch (EntityNotFoundException | InvalidInputException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
 
     // ──── Enrollment Menu ────
+
     private static void handleEnrollmentMenu() {
         boolean inMenu = true;
         while (inMenu) {
@@ -223,7 +226,7 @@ public class Main {
 
             Enrollment enrollment = enrollmentService.enrollStudent(studentId, courseId);
             System.out.println("Enrolled: " + enrollment);
-        } catch (EntityNotFoundException e) {
+        } catch (EntityNotFoundException | InvalidInputException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
@@ -235,8 +238,9 @@ public class Main {
 
             List<Enrollment> enrollments = enrollmentService.viewEnrollmentsByStudent(studentId);
             if (enrollments.isEmpty()) {
-                System.out.println("No enrollments found for this student.");
+                System.out.println("This student has no enrollments yet.");
             } else {
+                System.out.println("\n--- Enrollments ---");
                 for (Enrollment e : enrollments) {
                     System.out.println(e);
                 }
@@ -252,7 +256,7 @@ public class Main {
             int id = readInt();
             enrollmentService.markAsCompleted(id);
             System.out.println("Enrollment marked as completed.");
-        } catch (EntityNotFoundException e) {
+        } catch (EntityNotFoundException | InvalidInputException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
@@ -263,12 +267,13 @@ public class Main {
             int id = readInt();
             enrollmentService.cancelEnrollment(id);
             System.out.println("Enrollment cancelled.");
-        } catch (EntityNotFoundException e) {
+        } catch (EntityNotFoundException | InvalidInputException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
 
     // ──── Input Helper ────
+
     private static int readInt() {
         while (true) {
             try {

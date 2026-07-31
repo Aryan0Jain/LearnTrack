@@ -4,9 +4,9 @@ import com.airtribe.learntrack.enums.EnrollmentStatus;
 import java.time.LocalDate;
 
 public class Enrollment {
-    private int id;
-    private int studentId;
-    private int courseId;
+    private final int id;
+    private final int studentId;
+    private final int courseId;
     private LocalDate enrollmentDate;
     private EnrollmentStatus status;
 
@@ -18,28 +18,25 @@ public class Enrollment {
         this.status = EnrollmentStatus.ACTIVE;
     }
 
-    public int getId() {
-        return id;
+    // Overloaded constructor — for restoring existing enrollments
+    public Enrollment(int id, int studentId, int courseId, LocalDate enrollmentDate, EnrollmentStatus status) {
+        this.id = id;
+        this.studentId = studentId;
+        this.courseId = courseId;
+        setEnrollmentDate(enrollmentDate);
+        setStatus(status);
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public int getId() {
+        return id;
     }
 
     public int getStudentId() {
         return studentId;
     }
 
-    public void setStudentId(int studentId) {
-        this.studentId = studentId;
-    }
-
     public int getCourseId() {
         return courseId;
-    }
-
-    public void setCourseId(int courseId) {
-        this.courseId = courseId;
     }
 
     public LocalDate getEnrollmentDate() {
@@ -47,6 +44,9 @@ public class Enrollment {
     }
 
     public void setEnrollmentDate(LocalDate enrollmentDate) {
+        if (enrollmentDate == null) {
+            throw new IllegalArgumentException("Enrollment date cannot be null.");
+        }
         this.enrollmentDate = enrollmentDate;
     }
 
@@ -55,6 +55,9 @@ public class Enrollment {
     }
 
     public void setStatus(EnrollmentStatus status) {
+        if (status == null) {
+            throw new IllegalArgumentException("Enrollment status cannot be null.");
+        }
         this.status = status;
     }
 
