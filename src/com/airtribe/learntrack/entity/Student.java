@@ -11,7 +11,7 @@ public class Student extends Person {
     }
 
     public Student(int id, String firstName, String lastName, String batch) {
-        super(id, firstName, lastName, null);
+        super(id, firstName, lastName, "");
         this.batch = batch;
         this.active = true;
     }
@@ -39,9 +39,12 @@ public class Student extends Person {
 
     @Override
     public String toString() {
+        String email = getEmail();
+        String emailDisplay = (email != null && !email.isEmpty()) ? email : "N/A";
         return "ID: " + getId() +
-                " | Name: " + getDisplayName() +
-                " | Email: " + (getEmail() != null ? getEmail() : "N/A") +
+                " | Name: " + getFirstName() + " " + getLastName() +
+                " | Email: " + emailDisplay +
+                " | Batch: " + batch +
                 " | Active: " + active;
     }
 }

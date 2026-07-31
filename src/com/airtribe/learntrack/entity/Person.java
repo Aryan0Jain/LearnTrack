@@ -1,12 +1,10 @@
 package com.airtribe.learntrack.entity;
 
 public class Person {
-    private int id;
+    private final int id;
     private String firstName;
     private String lastName;
     private String email;
-
-    public Person() {}
 
     public Person(int id, String firstName, String lastName, String email) {
         this.id = id;
@@ -16,15 +14,13 @@ public class Person {
     }
 
     public String getDisplayName() {
-        return firstName + " " + lastName;
+        String first = (firstName != null) ? firstName : "";
+        String last = (lastName != null) ? lastName : "";
+        return (first + " " + last).trim();
     }
 
     public int getId() {
         return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public String getFirstName() {

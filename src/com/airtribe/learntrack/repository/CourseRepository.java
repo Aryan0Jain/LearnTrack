@@ -3,6 +3,7 @@ package com.airtribe.learntrack.repository;
 import com.airtribe.learntrack.entity.Course;
 import com.airtribe.learntrack.exception.EntityNotFoundException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class CourseRepository {
@@ -22,7 +23,7 @@ public class CourseRepository {
     }
 
     public List<Course> findAll() {
-        return courses;
+        return Collections.unmodifiableList(courses);
     }
 
     public boolean existsById(int id) {
